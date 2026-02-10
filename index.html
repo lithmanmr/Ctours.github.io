@@ -5,10 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>C tours E.I.R.L - Cotizador</title>
 
-    <link rel="icon" type="image/png" href="assets/logo.png">
-    <link rel="shortcut icon" type="image/png" href="assets/logo.png">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1a365d">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#1a365d">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    
+    <!-- Meta tags PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="C tours">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Meta tags SEO -->
+    <meta name="description" content="Cotizador de servicios de movilización y transporte turístico - C tours E.I.R.L. Genera cotizaciones profesionales en PDF.">
+    <meta name="keywords" content="C tours, transporte turístico, cotizador, movilización, Ayacucho, Perú">
+    <meta name="author" content="C tours E.I.R.L">
+    
+    <!-- Open Graph (Redes Sociales) -->
+    <meta property="og:title" content="C tours E.I.R.L - Cotizador de Servicios">
+    <meta property="og:description" content="Agencia de viajes y transporte de turismo en Ayacucho">
+    <meta property="og:image" content="assets/android-chrome-512x512.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://Ctours.github.io.">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="C tours E.I.R.L - Cotizador de Servicios">
+    <meta name="twitter:description" content="Agencia de viajes y transporte de turismo">
+    <meta name="twitter:image" content="assets/android-chrome-512x512.png">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -39,6 +73,198 @@
             min-height: 100vh;
             padding: 15px;
         }
+
+        /* ========== ESTILOS DE PRECARGA ========== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .preloader-content {
+            text-align: center;
+            color: white;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .logo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+        }
+        
+        .logo-circle {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-image {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            animation: rotate 2s linear infinite;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+        }
+        
+        .logo-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.3;
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .preloader-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .preloader-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .loading-bar {
+            width: 250px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            animation: loadingProgress 2s ease-in-out;
+            box-shadow: 0 0 10px var(--accent);
+        }
+        
+        .loading-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-weight: 300;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes loadingProgress {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+        
+        @keyframes blink {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .logo-circle {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .logo-image {
+                width: 65px;
+                height: 65px;
+            }
+            
+            .logo-pulse {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .preloader-title {
+                font-size: 1.5rem;
+            }
+            
+            .preloader-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .loading-bar {
+                width: 200px;
+            }
+        }
+        /* ========== FIN ESTILOS DE PRECARGA ========== */
         
         .container {
             max-width: 1200px;
@@ -211,6 +437,8 @@
             font-size: 16px;
             transition: all 0.3s;
             background-color: var(--light);
+            max-width: 100%;           /* NUEVO */
+            box-sizing: border-box;    /* NUEVO */
         }
         
         input:focus, select:focus, textarea:focus {
@@ -224,16 +452,35 @@
             flex-direction: column;
             gap: 12px;
         }
-        
+
         @media (min-width: 480px) {
             .row {
                 flex-direction: row;
                 gap: 12px;
             }
         }
-        
+
         .row .form-group {
             flex: 1;
+            min-width: 0;              /* NUEVO: Permite que se encoja */
+            overflow: hidden;          /* NUEVO: Previene desbordamiento */
+        }
+
+        /* NUEVO: Ajuste específico para inputs de fecha en móviles */
+        @media (max-width: 480px) {
+            .row .form-group input[type="date"] {
+                font-size: 14px;       /* Letra un poco más pequeña */
+                padding: 10px 8px;     /* Menos padding */
+            }
+            
+            .input-with-icon input[type="date"] {
+                padding-left: 35px;    /* Ajustar espacio del ícono */
+            }
+            
+            .input-with-icon i {
+                font-size: 0.9rem;     /* Ícono más pequeño */
+                left: 10px;            /* Más cerca del borde */
+            }
         }
         
         .checkbox-group {
@@ -379,6 +626,16 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
             border: 1px solid var(--gray);
             overflow: hidden;
+            max-width: 100%; /* NUEVO */
+        }
+
+        /* NUEVO: Prevenir desbordamiento general */
+        @media (max-width: 768px) {
+            #pdfPreview {
+                margin: 20px -15px 0 -15px;
+                border-radius: 0;
+                overflow-x: hidden;
+            }
         }
         
         /* ESTILOS OPTIMIZADOS PARA PDF */
@@ -399,6 +656,38 @@
         @media (min-width: 768px) {
             .preview-container {
                 padding: 40px;
+            }
+        }
+
+        /* NUEVO: Prevenir desbordamiento en móviles */
+        @media (max-width: 768px) {
+            .preview-container {
+                padding: 15px 10px;
+                overflow-x: hidden;
+                max-width: 100vw;
+            }
+            
+            .preview-section {
+                padding: 15px 10px;
+                margin-bottom: 15px;
+            }
+            
+            .preview-header {
+                margin: -15px -10px 20px -10px;
+                padding: 15px 10px;
+            }
+            
+            .preview-title h1 {
+                font-size: 1.1rem;
+                word-wrap: break-word;
+            }
+            
+            .preview-company-info {
+                font-size: 0.7rem;
+            }
+            
+            .preview-logo-text {
+                font-size: 1.2rem;
             }
         }
         
@@ -589,6 +878,13 @@
             .preview-row {
                 flex-direction: row;
             }
+        }
+
+        /* NUEVO: Ajuste para valores largos */
+        .preview-value {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
         
         .preview-label {
@@ -1029,6 +1325,46 @@
             border-collapse: collapse;
             margin: 15px 0;
             font-size: 0.9rem;
+            table-layout: fixed; /* NUEVO: Fuerza que las columnas se ajusten */
+        }
+
+        /* NUEVO: Hacer tablas responsivas en móviles */
+        @media (max-width: 768px) {
+            .preview-table {
+                font-size: 0.75rem;
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .preview-table tbody {
+                display: block;
+                width: 100%;
+            }
+            
+            .preview-table tr {
+                display: block;
+                margin-bottom: 10px;
+                border: 1px solid var(--gray);
+                border-radius: 8px;
+                padding: 10px;
+                background: white;
+            }
+            
+            .preview-table td {
+                display: block;
+                width: 100% !important;
+                text-align: left !important;
+                padding: 5px 0;
+                border: none;
+                word-wrap: break-word;
+            }
+            
+            .preview-table td:first-child {
+                font-weight: bold;
+                color: var(--primary);
+                margin-bottom: 3px;
+            }
         }
         
         .preview-table th {
@@ -1081,11 +1417,35 @@
     </style>
 </head>
 <body>
+    
+    <body>
+    <!-- PRECARGA ELEGANTE -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <img src="assets/logo.png" alt="C tours Logo" class="logo-image">
+                </div>
+                <div class="logo-pulse"></div>
+            </div>
+            <h2 class="preloader-title">C tours E.I.R.L</h2>
+            <p class="preloader-subtitle">Agencia de viajes y transporte de turismo</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Cargando sistema de cotización...</p>
+        </div>
+    </div>
+    <!-- FIN PRECARGA -->
+    
+    <div class="container">
+        <!-- El resto del contenido continúa aquí... -->
+
     <div class="container">
         <header>
             <div class="header-content">
                 <div class="logo">
-                    <i class="fas fa-map-marked-alt logo-icon"></i>
+                    <img src="assets/logo.png" alt="C tours Logo" class="logo-image">
                     <div>
                         <div class="logo-text">C tours E.I.R.L</div>
                         <div class="tagline">Agencia de viajes y transporte de turismo</div>
@@ -2436,6 +2796,23 @@
         endDate.min = today;
         
         calculateCosts();
+    </script>
+
+    <script>
+        // Script de precarga
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            
+            // Esperar 2 segundos y luego ocultar la precarga
+            setTimeout(function() {
+                preloader.classList.add('fade-out');
+                
+                // Remover completamente del DOM después de la animación
+                setTimeout(function() {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
     </script>
 </body>
 </html>
